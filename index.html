@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="uk">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Форум</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.0.6/purify.min.js"></script>
+    <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/4712/4712027.png">
+
+
+    <style>
+        :root {
+        --bg-color: rgb(103, 110, 147);
+        }
+        body {
+            background: var(--bg-color);
+            color: aliceblue;
+        }
+
+        input {
+            background-color: var(--bg-color);
+            color: white;
+        }
+
+        .controls{
+            height: 10vh;
+        }
+        #chat-container {
+            height: 80vh;
+            overflow-y: scroll;
+        }
+
+        #chat-container img {
+            max-width: 200px;
+            border-radius: 8px;
+            margin-top: 5px;
+            display: block;
+        }
+
+        .controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .history-info {
+            background: #0c1bbd;
+            padding: 8px;
+            text-align: center;
+            font-size: 13px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-bottom: 10px;
+            transition-duration: 1s;
+        }
+
+        .history-info:hover {
+            /* background: #093d8a; */
+            background: red;
+            transition-duration: 1s;
+        }
+    </style>
+
+</head>
+
+<div class="controls">
+    <h2>Локальний Форум</h2>
+    <br>
+    <label for="username">Нікнейм:</label>
+    <input type="text" id="username" placeholder="Введіть нік">
+</div>
+
+
+<div id="chat-container"> </div>
+
+<form id="chat-form">
+    <input type="text" id="message" placeholder="Пишіть текст або HTML..." autocomplete="off" required
+        style="width: 70%;">
+    <button type="submit">Відправити</button>
+</form>
+
+<script src="ChatEngine.js"></script>
+<script src="script.js"></script>
+
+</body>
+
+</html>
